@@ -1,6 +1,5 @@
-require('lazy').setup({
-
-	{
+return {
+	specs = {
 		'nvim-tree/nvim-tree.lua',
 		dependencies = {
 			'nvim-tree/nvim-web-devicons',
@@ -9,15 +8,14 @@ require('lazy').setup({
 			vim.g.loaded_netrw = 1
 			vim.g.loaded_netrwPlugin = 1
 			vim.keymap.set('n', '<leader>pv', ':NvimTreeFindFileToggle<CR>')
-		end
+		end,
 	},
-})
-
-require('nvim-tree').setup({
-	disable_netrw = true,
-	hijack_netrw = true,
-	view = {
-		number = true,
-		relativenumber = true,
-	},
-})
+	setup = function()
+		require('nvim-tree').setup({
+			view = {
+				number = true,
+				relativenumber = true,
+			},
+		})
+	end
+}

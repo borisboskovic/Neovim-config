@@ -11,3 +11,24 @@ if not vim.loop.fs_stat(lazypath) then
 	})
 end
 vim.opt.rtp:prepend(lazypath)
+
+-- Plugin imports
+local plugins = {
+	require('plugins.nvim-tree'),
+	require('plugins.theme'),
+}
+
+local specs = {}
+for _, plugin in ipairs(plugins) do
+	table.insert(specs, plugin.specs)
+end
+
+-- Passing plugins to Lazy
+require('lazy').setup(specs)
+
+-- Calling plugin Setup functions
+for _, plugin in ipairs(plugins) do
+	if plugin.setup then
+		plugin.setup()
+	end
+end

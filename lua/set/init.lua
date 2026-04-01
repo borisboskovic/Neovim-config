@@ -8,6 +8,11 @@ local options = {
     shiftwidth = 4,
     expandtab = true,
     smartindent = true,
+
+    swapfile = false,
+    backup = false,
+    undodir = os.getenv("HOME") .. "/.nvim/undodir",
+    undofile = true,
 }
 
 for option, value in pairs(options) do

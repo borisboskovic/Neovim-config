@@ -1,9 +1,12 @@
+local theme_repo = 'navarasu/onedark.nvim'
+local theme_name = string.match(theme_repo, '.*/([^.]+)')
+
 return {
     specs = {
-        'folke/tokyonight.nvim',
+        theme_repo,
         priority = 1000,
         config = function()
-            vim.cmd.colorscheme('tokyonight')
+            vim.cmd.colorscheme(theme_name)
         end,
     },
 }

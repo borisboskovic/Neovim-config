@@ -15,6 +15,7 @@ return {
             view = {
                 number = true,
                 relativenumber = true,
+                width = 40,
             },
         })
     end

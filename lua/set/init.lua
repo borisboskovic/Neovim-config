@@ -9,6 +9,8 @@ local options = {
     expandtab = true,
     smartindent = true,
 
+    wrap = false,
+
     swapfile = false,
     backup = false,
     undodir = os.getenv("HOME") .. "/.nvim/undodir",

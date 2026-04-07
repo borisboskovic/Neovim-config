@@ -17,7 +17,8 @@ local plugins = {
     require('plugins.nvim-tree'),
     require('plugins.lualine'),
     require('plugins.theme'),
-    require('plugins.undotree')
+    require('plugins.undotree'),
+    require('plugins.treesitter'),
 }
 
 local specs = {}

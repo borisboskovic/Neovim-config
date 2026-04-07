@@ -1,5 +1,4 @@
 return {
---    specs = 'mbbill/undotree',
     specs = {
         'mbbill/undotree',
         config = function()

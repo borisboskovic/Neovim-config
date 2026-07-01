@@ -17,6 +17,12 @@ return {
                 relativenumber = true,
                 width = 40,
             },
+            renderer = {
+                highlight_git = true,
+            },
+            filters = {
+                git_ignored = false,
+            },
         })
     end
 }

@@ -14,11 +14,12 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Plugin imports
 local plugins = {
-    require('plugins.nvim-tree'),
+    require('plugins.formatter'),
     require('plugins.lualine'),
+    require('plugins.nvim-tree'),
     require('plugins.theme'),
-    require('plugins.undotree'),
     require('plugins.treesitter'),
+    require('plugins.undotree'),
 }
 
 local specs = {}

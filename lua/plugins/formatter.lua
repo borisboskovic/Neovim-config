@@ -1,4 +1,6 @@
--- Prettier daemon should be installed globally with "npm install -g @fsouza/prettierd"
+-- Prettier daemon
+-- install using mason-tool-installer (recommended)
+-- or alternatively install using "npm install -g @fsouza/prettierd"
 local prettierd_formatter = function()
 	return {
 		exe = "prettierd",
@@ -7,7 +9,9 @@ local prettierd_formatter = function()
 	}
 end
 
--- ckipp01/stylua-nvim is a thin wrapper around stylua which should be installed with "cargo install stylua"
+-- ckipp01/stylua-nvim is a thin wrapper around stylua
+-- install using mason-tool-installer (recommended)
+-- or alternatively install using "cargo install stylua"
 local lua_formatter = function()
 	return require("stylua-nvim").format_file()
 end

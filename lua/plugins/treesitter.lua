@@ -1,4 +1,5 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/doc/nvim-treesitter.txt
+-- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
 
 local preinstalled_languages = {
     'bash',
@@ -15,6 +16,8 @@ local preinstalled_languages = {
 
 local excluded_languages = {
     'NvimTree',
+    'lazy',
+    'lazy_backdrop',
 }
 
 -- Check if the language is in excluded list

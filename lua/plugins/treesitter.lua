@@ -1,3 +1,32 @@
+local preinstalled_languages = {
+    'bash',
+    'c_sharp',
+    'dockerfile',
+    'gitcommit',
+    'javascript',
+    'json',
+    'lua',
+    'rust',
+    'typescript',
+}
+
+local excluded_languages = {
+    'NvimTree',
+}
+
+-- Check if the language is in excluded list
+function should_install(language)
+    local excluded = { 'NvimTree' }
+
+    for _,v in pairs(excluded_languages) do
+        if v == language then
+            return false
+        end
+    end
+
+    return true
+end
+
 return {
     specs = {
         'nvim-treesitter/nvim-treesitter',
@@ -11,13 +40,27 @@ return {
         local treesitter = require('nvim-treesitter')
 
         treesitter.setup({
-            install_dir = vim.fs.joinpath(vim.fn.stdpath('data'), 'site')
+            install_dir = vim.fs.joinpath(vim.fn.stdpath('data'), 'site'),
         })
 
-        treesitter.install({
-            'javascript',
-            'typescript',
-            'lua',
+        treesitter.install(preinstalled_languages)
+
+        -- AutoInstall support for newly detected languages
+        vim.api.nvim_create_autocmd('FileType', {
+            callback = function(args)
+                local file_type = vim.bo[args.buf].filetype
+                local language = vim.treesitter.language.get_lang(file_type) or file_type
+
+                if not should_install(language) then
+                    return
+                end
+
+                treesitter.install({ language })
+
+                -- Start treesitter / enable highlighting
+                pcall(vim.treesitter.start, args.buf, language)
+            end
+
         })
     end
 }

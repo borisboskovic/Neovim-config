@@ -1,3 +1,5 @@
+-- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/doc/nvim-treesitter.txt
+
 local preinstalled_languages = {
     'bash',
     'c_sharp',
@@ -6,6 +8,7 @@ local preinstalled_languages = {
     'javascript',
     'json',
     'lua',
+    'markdown',
     'rust',
     'typescript',
 }
@@ -59,8 +62,15 @@ return {
 
                 -- Start treesitter / enable highlighting
                 pcall(vim.treesitter.start, args.buf, language)
-            end
 
+                -- folds, provided by Neovim
+                vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+                vim.wo.foldmethod = 'expr'
+                vim.wo.foldlevel = 99
+                vim.opt.foldlevelstart = 99
+                -- indentation, provided by nvim-treesitter
+                vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
         })
     end
 }

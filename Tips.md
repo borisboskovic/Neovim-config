@@ -1,0 +1,1 @@
+Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and then press a key or a key combination to see its code (For example, Shift+F2 will be displayed as <F14> and that's the code to be used for remapping).

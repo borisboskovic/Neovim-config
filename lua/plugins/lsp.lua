@@ -34,7 +34,7 @@ return {
 
                 map("<leader>gd", vim.lsp.buf.definition, "[G]o to [D]efinition")
                 map("<leader>gr", vim.lsp.buf.references, "[G]o to [R]eferences")
-                map("<leader>ca", vim.lsp.buf.code_actions, "[C]ode [A]ctions")
+                map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ctions")
                 map("<leader>rn", vim.lsp.buf.rename, "[R]ename")
                 map("K", vim.lsp.buf.hover, "Hover Documentation")
             end,

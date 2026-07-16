@@ -25,11 +25,19 @@ return {
             },
         })
 
-        vim.keymap.set("n", "<F2>", function()
-            vim.diagnostic.jump({ count = 1 })
-        end)
-        vim.keymap.set("n", "<F14>", function()
-            vim.diagnostic.jump({ count = -1 })
-        end)
+        -- Set LSP key mappings
+        vim.api.nvim_create_autocmd("LspAttach", {
+            callback = function(args)
+                local map = function(keys, func, desc)
+                    vim.keymap.set("n", keys, func, { buffer = args.buf, desc = desc })
+                end
+
+                map("<leader>gd", vim.lsp.buf.definition, "[G]o to [D]efinition")
+                map("<leader>gr", vim.lsp.buf.references, "[G]o to [R]eferences")
+                map("<leader>ca", vim.lsp.buf.code_actions, "[C]ode [A]ctions")
+                map("<leader>rn", vim.lsp.buf.rename, "[R]ename")
+                map("K", vim.lsp.buf.hover, "Hover Documentation")
+            end,
+        })
     end,
 }

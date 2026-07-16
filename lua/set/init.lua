@@ -1,27 +1,20 @@
-local options = {
-    clipboard = "unnamedplus",
-    number = true,
-    relativenumber = true,
+require("set.diagnostic")
 
-    tabstop = 4,
-    softtabstop = 4,
-    shiftwidth = 4,
-    expandtab = true,
-    smartindent = true,
+vim.opt.clipboard = "unnamedplus"
+vim.opt.number = true
+vim.opt.relativenumber = true
 
-    wrap = false,
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+vim.opt.smartindent = true
 
-    swapfile = false,
-    backup = false,
-    undodir = os.getenv("HOME") .. "/.nvim/undodir",
-    undofile = true,
-}
+vim.opt.wrap = false
 
-for option, value in pairs(options) do
-    vim.opt[option] = value
-end
+vim.opt.swapfile = false
+vim.opt.backup = false
+vim.opt.undodir = os.getenv("HOME") .. "/.nvim/undodir"
+vim.opt.undofile = true
 
-vim.diagnostic.config({
-    jump = { on_jump = vim.diagnostic.open_float },
-    float = { border = "single" },
-})
+vim.g.mapleader = " "

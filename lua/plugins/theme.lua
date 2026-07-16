@@ -1,5 +1,5 @@
-local theme_repo = 'navarasu/onedark.nvim'
-local theme_name = string.match(theme_repo, '.*/([^.]+)')
+local theme_repo = "navarasu/onedark.nvim"
+local theme_name = string.match(theme_repo, ".*/([^.]+)")
 
 return {
     specs = {

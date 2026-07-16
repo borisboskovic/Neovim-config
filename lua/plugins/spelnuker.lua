@@ -1,3 +1,3 @@
 return {
-	specs = { "kamykn/spelunker.vim" },
+    specs = { "kamykn/spelunker.vim" },
 }

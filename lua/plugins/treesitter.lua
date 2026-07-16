@@ -6,11 +6,13 @@ local preinstalled_languages = {
     "c_sharp",
     "dockerfile",
     "gitcommit",
+    "gitignore",
     "javascript",
     "json",
     "lua",
     "markdown",
     "rust",
+    "toml",
     "typescript",
 }
 

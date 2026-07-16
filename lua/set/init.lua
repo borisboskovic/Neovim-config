@@ -21,4 +21,7 @@ for option, value in pairs(options) do
     vim.opt[option] = value
 end
 
-vim.diagnostic.config({ float = { border = "single" } })
+vim.diagnostic.config({
+    jump = { on_jump = vim.diagnostic.open_float },
+    float = { border = "single" },
+})

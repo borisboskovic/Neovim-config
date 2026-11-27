@@ -22,6 +22,8 @@ local plugins = {
     require("plugins.undotree"),
     require("plugins.lsp"),
     require("plugins.spelnuker"),
+    require("plugins.telescope"),
+    require("plugins.gitsigns"),
 }
 
 local specs = {}

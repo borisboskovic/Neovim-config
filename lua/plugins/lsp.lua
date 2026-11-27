@@ -6,6 +6,7 @@ return {
             "williamboman/mason-lspconfig.nvim",
             -- Used to install non LSP packages
             "WhoIsSethDaniel/mason-tool-installer",
+            "nvim-telescope/telescope.nvim",
         },
     },
     setup = function()
@@ -33,10 +34,17 @@ return {
                 end
 
                 map("<leader>gd", vim.lsp.buf.definition, "[G]o to [D]efinition")
-                map("<leader>gr", vim.lsp.buf.references, "[G]o to [R]eferences")
                 map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ctions")
                 map("<leader>rn", vim.lsp.buf.rename, "[R]ename")
                 map("K", vim.lsp.buf.hover, "Hover Documentation")
+
+                -- Keybindings using telescope
+                local telescope = require("telescope.builtin")
+                map("<leader>gr", telescope.lsp_references, "[G]oto [R]eferences")
+                map("<leader>ds", telescope.lsp_document_symbols, "[D]ocument [S]ymbols")
+
+                -- Alternatives (Not using telescope)
+                -- map("<leader>gr", vim.lsp.buf.references, "[G]o to [R]eferences")
             end,
         })
     end,

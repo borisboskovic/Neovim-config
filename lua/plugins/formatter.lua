@@ -38,6 +38,7 @@ return {
                 json = prettierd_formatter,
                 jsonc = prettierd_formatter,
                 yaml = prettierd_formatter,
+                html = prettierd_formatter,
 
                 lua = lua_formatter,
 

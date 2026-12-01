@@ -24,6 +24,8 @@ local plugins = {
     require("plugins.spelnuker"),
     require("plugins.telescope"),
     require("plugins.gitsigns"),
+    require("plugins.cmp"),
+    require("plugins.ibl"),
 }
 
 local specs = {}

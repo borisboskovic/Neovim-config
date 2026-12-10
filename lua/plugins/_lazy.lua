@@ -27,6 +27,7 @@ local plugins = {
     require("plugins.cmp"),
     require("plugins.ibl"),
     require("plugins.todo-comments"),
+    require("plugins.trouble"),
 }
 
 local specs = {}

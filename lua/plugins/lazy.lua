@@ -26,6 +26,7 @@ local plugins = {
     require("plugins.gitsigns"),
     require("plugins.cmp"),
     require("plugins.ibl"),
+    require("plugins.todo-comments"),
 }
 
 local specs = {}

@@ -40,7 +40,18 @@ return {
     specs = {
         "nvim-treesitter/nvim-treesitter",
         lazy = false,
-        build = ":TSUpdate",
+        build = {
+            function()
+                local result = vim.system(
+                    { "cargo", "install", "--locked", "--no-default-features", "tree-sitter-cli" },
+                    { text = true }
+                ):wait()
+                if result.code ~= 0 then
+                    error("Cargo could not install tree-sitter-cli:\n" .. result.stderr)
+                end
+            end,
+            ":TSUpdate",
+        },
         dependencies = {
             "nvim-treesitter/nvim-treesitter-textobjects",
         },

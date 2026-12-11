@@ -1,6 +1,7 @@
 return {
     specs = {
         "neovim/nvim-lspconfig",
+        event = "User FilePost",
         dependencies = {
             { "williamboman/mason.nvim", config = true },
             "williamboman/mason-lspconfig.nvim",

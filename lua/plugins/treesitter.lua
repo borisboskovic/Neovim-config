@@ -78,13 +78,5 @@ return {
                 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
             end,
         })
-
-        --        vim.keymap.set("n", "<C-w>", function()
-        --            vim.treesitter.select("parent")
-        --        end, { desc = "Expand selection" })
-        --
-        --        vim.keymap.set("x", "<C-w>", function()
-        --            vim.treesitter.select("parent")
-        --        end, { desc = "Expand selection" })
     end,
 }

@@ -28,6 +28,7 @@ local plugins = {
     require("plugins.ibl"),
     require("plugins.todo-comments"),
     require("plugins.trouble"),
+    require("plugins.render-markdown"),
 }
 
 local specs = {}

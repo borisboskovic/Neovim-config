@@ -15,6 +15,7 @@ vim.opt.rtp:prepend(lazypath)
 -- Plugin imports
 local plugins = {
 --  require("plugins.formatter"),
+    require("plugins.startup-time"),
     require("plugins.conform"),
     require("plugins.lualine"),
     require("plugins.nvim-tree"),

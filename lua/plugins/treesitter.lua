@@ -23,6 +23,7 @@ local excluded_languages = {
     "mason",
     "mason_backdrop",
     "directory",
+    "startuptime",
 }
 
 -- Check if the language is in excluded list

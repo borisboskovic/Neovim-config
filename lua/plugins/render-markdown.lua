@@ -1,11 +1,8 @@
 return {
-    specs = {
-        "MeanderingProgrammer/render-markdown.nvim",
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = "markdown",
+    opts = {
+        heading = { enabled = true, icons = {} },
+        paragraph = { enabled = false },
     },
-    setup = function()
-        require("render-markdown").setup({
-            heading = { enabled = true, icons = {} },
-            paragraph = { enabled = false },
-        })
-    end,
 }

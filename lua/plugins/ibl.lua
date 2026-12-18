@@ -1,8 +1,8 @@
 return {
-    specs = { "lukas-reineke/indent-blankline.nvim" },
-    setup = function()
-        require("ibl").setup({
-            indent = { char = "▏" },
-        })
-    end,
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {
+        indent = { char = "▏" },
+    },
 }

@@ -1,7 +1,4 @@
--- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/doc/nvim-treesitter.txt
--- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
-
-local preinstalled_languages = {
+local languages = {
     "bash",
     "c_sharp",
     "dockerfile",
@@ -16,78 +13,115 @@ local preinstalled_languages = {
     "typescript",
 }
 
-local excluded_languages = {
-    "NvimTree",
-    "lazy",
-    "lazy_backdrop",
-    "mason",
-    "mason_backdrop",
-    "directory",
-    "startuptime",
-}
-
--- Check if the language is in excluded list
-function should_install(language)
-    for _, v in pairs(excluded_languages) do
-        if v == language then
-            return false
-        end
+local function map_textobjects(buf)
+    local function object(keys, capture)
+        vim.keymap.set({ "x", "o" }, keys, function()
+            require("nvim-treesitter-textobjects.select").select_textobject(capture, "textobjects")
+        end, { buffer = buf, desc = capture })
     end
 
+    object("if", "@function.inner")
+    object("af", "@function.outer")
+    object("ia", "@parameter.inner")
+    object("aa", "@parameter.outer")
+
+    vim.keymap.set({ "n", "x", "o" }, "]m", function()
+        require("nvim-treesitter-textobjects.move").goto_next_start("@function.outer", "textobjects")
+    end, { buffer = buf, desc = "Next function" })
+    vim.keymap.set({ "n", "x", "o" }, "[m", function()
+        require("nvim-treesitter-textobjects.move").goto_previous_start("@function.outer", "textobjects")
+    end, { buffer = buf, desc = "Previous function" })
+end
+
+local function set_folds(buf)
+    if vim.b[buf].treesitter_folds then
+        for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+            vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo[win][0].foldmethod = "expr"
+        end
+    end
+end
+
+local function start(buf, lang)
+    if not pcall(vim.treesitter.start, buf, lang) then
+        return false
+    end
+
+    if vim.treesitter.query.get(lang, "indents") then
+        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+    if vim.treesitter.query.get(lang, "textobjects") then
+        map_textobjects(buf)
+    end
+    vim.b[buf].treesitter_folds = vim.treesitter.query.get(lang, "folds") ~= nil
+    set_folds(buf)
     return true
 end
 
 return {
-    specs = {
-        "nvim-treesitter/nvim-treesitter",
-        lazy = false,
-        build = {
-            function()
-                local result = vim.system(
-                    { "cargo", "install", "--locked", "--no-default-features", "tree-sitter-cli" },
-                    { text = true }
-                ):wait()
-                if result.code ~= 0 then
-                    error("Cargo could not install tree-sitter-cli:\n" .. result.stderr)
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    build = ":TSUpdate",
+    dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
+    config = function()
+        local ts = require("nvim-treesitter")
+        ts.setup({ install_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site") })
+
+        -- Share outstanding installs so two buffers never build the same parser twice.
+        local pending = {}
+        local function install(langs)
+            local task = ts.install(langs)
+            for _, lang in ipairs(langs) do
+                pending[lang] = task
+            end
+            task:await(vim.schedule_wrap(function(err)
+                for _, lang in ipairs(langs) do
+                    pending[lang] = nil
                 end
-            end,
-            ":TSUpdate",
-        },
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter-textobjects",
-        },
-    },
-    setup = function()
-        local treesitter = require("nvim-treesitter")
+                if err then
+                    vim.notify(tostring(err), vim.log.levels.ERROR)
+                end
+            end))
+        end
 
-        treesitter.setup({
-            install_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site"),
-        })
+        local installed = ts.get_installed()
+        local missing = vim.tbl_filter(function(lang)
+            return not vim.list_contains(installed, lang)
+        end, languages)
+        if #missing > 0 then
+            install(missing)
+        end
 
-        treesitter.install(preinstalled_languages)
-
-        -- AutoInstall support for newly detected languages
         vim.api.nvim_create_autocmd("FileType", {
             callback = function(args)
-                local file_type = vim.bo[args.buf].filetype
-                local language = vim.treesitter.language.get_lang(file_type) or file_type
-
-                if not should_install(language) then
+                local buf, ft = args.buf, args.match
+                if vim.bo[buf].buftype ~= "" then
+                    return
+                end
+                local lang = vim.treesitter.language.get_lang(ft)
+                if not lang or start(buf, lang) then
                     return
                 end
 
-                treesitter.install({ language })
+                if not pending[lang] then
+                    local parser = require("nvim-treesitter.parsers")[lang]
+                    if not parser or parser.tier == 4 or vim.list_contains(installed, lang) then
+                        return
+                    end
+                    install({ lang })
+                end
 
-                -- Start treesitter / enable highlighting
-                pcall(vim.treesitter.start, args.buf, language)
+                pending[lang]:await(vim.schedule_wrap(function(err)
+                    if not err and vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == ft then
+                        start(buf, lang)
+                    end
+                end))
+            end,
+        })
 
-                -- folds, provided by Neovim
-                vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-                vim.wo.foldmethod = "expr"
-                vim.wo.foldlevel = 99
-                vim.opt.foldlevelstart = 99
-                -- indentation, provided by nvim-treesitter
-                vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.api.nvim_create_autocmd("BufWinEnter", {
+            callback = function(args)
+                set_folds(args.buf)
             end,
         })
     end,

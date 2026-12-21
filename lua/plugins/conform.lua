@@ -1,32 +1,33 @@
-return {
-    specs = {
-        "stevearc/conform.nvim",
-        opts = {},
-    },
-    setup = function()
-        vim.keymap.set("n", "<leader>ff", function()
-            require("conform").format()
-        end)
+local prettier = { "prettierd", "prettier", stop_after_first = true }
 
-        require("conform").setup({
-            formatters_by_ft = {
-                lua = { "stylua" },
-                rust = { "rustfmt", lsp_format = "fallback" },
-                javascript = { "prettierd", "prettier", stop_after_first = true },
-                javascriptreact = { "prettierd", "prettier", stop_after_first = true },
-                typescript = { "prettierd", "prettier", stop_after_first = true },
-                typescriptreact = { "prettierd", "prettier", stop_after_first = true },
-                html = { "prettierd" },
-                json = { "prettierd" },
-                jsonc = { "prettierd" },
-                yaml = { "prettierd" },
-                css = { "prettierd" },
-                markdown = { "prettierd" },
-                cs = { "csharpier" },
-            },
-            default_format_opts = {
-                lsp_format = "fallback",
-            },
-        })
-    end,
+return {
+    "stevearc/conform.nvim",
+    cmd = "ConformInfo",
+    keys = {
+        {
+            "<leader>ff",
+            function()
+                require("conform").format()
+            end,
+            desc = "Format buffer",
+        },
+    },
+    opts = {
+        formatters_by_ft = {
+            lua = { "stylua" },
+            rust = { "rustfmt" },
+            cs = { "csharpier" },
+            javascript = prettier,
+            javascriptreact = prettier,
+            typescript = prettier,
+            typescriptreact = prettier,
+            html = prettier,
+            json = prettier,
+            jsonc = prettier,
+            yaml = prettier,
+            css = prettier,
+            markdown = prettier,
+        },
+        default_format_opts = { lsp_format = "fallback" },
+    },
 }

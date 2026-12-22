@@ -1,29 +1,100 @@
 # Keyboard shortcuts
 
-The leader key is Space.
+`Space` is the leader key. Use Normal mode unless noted. Either shortcut on a row runs the same action.
+
+## Files, search and editing
+
+| Shortcut | Alternative | Action |
+| --- | --- | --- |
+| `Space pv` | `Alt-1` | Toggle the file tree and locate the current file |
+| `Esc` | — | Return to the previous window |
+| `Space pf` | `Ctrl-Shift-N` | Find project files |
+| `Space ps` | `Ctrl-Shift-F` | Search for literal text with ripgrep. Type `Server {` without escaping the brace |
+| `Space Space` | — | List open buffers |
+| `Space ?` | `Ctrl-e` | Find recent files under the current working directory (`:pwd`) |
+| `Space tq` | — | Toggle and focus the project TODO list in Trouble |
+| `Space ff` | `Ctrl-Alt-L` | Format the current buffer, falling back to the language server |
+| `Space u` | — | Toggle the undo tree and focus it when it opens |
+| `Ctrl-F12` | — | Toggle and focus the document symbols panel in Trouble |
+
+Telescope starts in Insert mode for file and text searches. Other pickers start in Normal mode. Press `i` to type a filter.
+
+## Diagnostics
 
 | Keys | Action |
 | --- | --- |
-| `Space pv` / `Esc` | Toggle the file tree / return to the previous window |
-| `Space pf` / `Space ps` | Find project files / search text with ripgrep |
-| `Space Space` / `Space ?` | Open buffers / recent files |
-| `Space ff` | Format the current buffer |
-| `Space u` | Toggle and focus the undo tree |
-| `Space tq` then `]q` / `[q` | List project TODOs, then jump between results |
-| `]h` / `[h` | Next / previous Git hunk |
-| `Space df` / `Space hs` | Preview / stage or unstage a hunk |
-| `]m` / `[m` | Next / previous function |
-| `if` / `af` and `ia` / `aa` | Inner / outer function and parameter text objects. Try `cif`, `yaf` and `cia` |
-| `Ctrl-Space` / `Ctrl-y` / `Ctrl-e` | Request, confirm or dismiss completion. Enter inserts a newline |
-| `Tab` / `Shift-Tab` | Cycle suggestions or jump through snippet fields |
-| `Space gd` / `Space gr` / `Space ds` | Definition / references / document symbols |
-| `Space ca` / `Space rn` / `K` | Code actions / rename / hover |
-| `F2` / `Shift-F2` | Next / previous diagnostic |
+| `F2` | Jump to the next diagnostic and show its details |
+| `Shift-F2` | Jump to the previous diagnostic and show its details |
 
-Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and press a key to see its mapping code. For example, Shift-F2 may appear as `<F14>`.
+## Language server (LSP)
 
-## Linux and WSL
+These Normal-mode keys are available once a language server attaches to the buffer.
 
+| Shortcut | Alternative | Action |
+| --- | --- | --- |
+| `Space gd` | — | Go to the definition |
+| `Space gr` | `Alt-F7` | Find references in Telescope |
+| `Space ds` | — | Search the current document’s symbols with Telescope |
+| `K` | `Ctrl-q` | Show documentation for the symbol under the cursor |
+| `Space ca` | `Alt-Enter` | Show available code actions |
+| `Space rn` | `Shift-F6` | Rename the symbol |
+
+## Git
+
+These keys work in buffers where Gitsigns is active.
+
+| Keys | Action |
+| --- | --- |
+| `]h` | Jump to the next hunk |
+| `[h` | Jump to the previous hunk |
+| `Space df` | Preview the current hunk |
+| `Space hs` | Stage or unstage the current hunk |
+
+## Tree-sitter motions and text objects
+
+These keys require a parser and text object queries for the current language.
+Use motions in Normal, Visual or operator-pending mode. Use text objects in Visual mode or after an operator such as `c`, `d` or `y`.
+
+| Keys | Action |
+| --- | --- |
+| `]m` | Jump to the start of the next function |
+| `[m` | Jump to the start of the previous function |
+| `if` | Select the function body |
+| `af` | Select the whole function |
+| `ia` | Select an argument or parameter without its separator |
+| `aa` | Select an argument or parameter including its separator when supported |
+
+Use `cif` to change a function body or `yaf` to copy the whole function. Inside a call, use `cia` to change an argument or `daa` to delete it.
+
+## Completion and snippets
+
+Completion is manual. All five keys work in Insert mode. `Tab` and `Shift-Tab` also work in Select mode.
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl-Space` | Request suggestions |
+| `Ctrl-d` | Scroll completion documentation up four lines |
+| `Ctrl-f` | Scroll completion documentation down four lines |
+| `Tab` | Select the next suggestion, otherwise expand a snippet or jump to its next field |
+| `Shift-Tab` | Select the previous suggestion, otherwise jump to the previous snippet field |
+
+Both Tab keys keep their usual behavior when no completion or snippet action applies.
+
+## Related Neovim and plugin defaults
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `]q` / `[q` | Normal | Jump to the next / previous quickfix result. Run `:TodoQuickFix` to populate the list with TODOs |
+| `Ctrl-n` / `Ctrl-p` | Insert | Request completion or insert the next / previous suggestion |
+| `Down` / `Up` | Insert | Highlight the next / previous suggestion without inserting it |
+| `Ctrl-y` | Insert | Confirm the selected suggestion |
+| `Ctrl-e` | Insert | Cancel completion |
+| `Enter` | Insert | Insert a newline |
+| `Alt-e` | Insert | After typing an opening bracket or quote, choose where to close it |
+
+## Terminal and setup tips
+
+- The config maps `Shift-F2` to `<F14>`, `Shift-F6` to `<F18>`, `Ctrl-F12` to `<F36>` and `Alt-F7` to `<F55>`. Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and press a shortcut to check what your terminal sends.
 - Install `rg` for live grep and project TODOs. Tree-sitter parser builds need `tree-sitter`, a C compiler, `curl` and `tar`.
-- WSL uses `win32yank.exe` on PATH. Use `"+y` and `"+p` to access the system clipboard. Other Linux environments use Neovim’s provider detection.
+- Use `"+y` to copy to the system clipboard and `"+p` to paste from it.
 - See [Performance checks](PERFORMANCE.md) for startup and editing measurements.

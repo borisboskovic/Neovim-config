@@ -1,16 +1,15 @@
 local prettier = { "prettierd", "prettier", stop_after_first = true }
 
+local function format()
+    require("conform").format()
+end
+
 return {
     "stevearc/conform.nvim",
     cmd = "ConformInfo",
     keys = {
-        {
-            "<leader>ff",
-            function()
-                require("conform").format()
-            end,
-            desc = "Format buffer",
-        },
+        { "<leader>ff", format, desc = "Format buffer" },
+        { "<M-C-L>", format, desc = "Format buffer" },
     },
     opts = {
         formatters_by_ft = {

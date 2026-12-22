@@ -3,8 +3,7 @@ return {
     event = { "BufReadPost", "BufNewFile" },
     cmd = { "TodoQuickFix", "TodoLocList", "TodoTelescope", "TodoTrouble" },
     keys = {
-        -- { "<leader>tq", "<cmd>TodoQuickFix<cr>", desc = "Project TODOs in quickfix" },
-        { "<leader>tq", "<cmd>TodoTrouble<cr>", desc = "Project TODOs in quickfix" },
+        { "<leader>tq", "<cmd>TodoTrouble toggle focus=true<cr>", desc = "Project TODOs in Trouble" },
     },
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = {

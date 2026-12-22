@@ -57,9 +57,15 @@ return {
 
                 map("<leader>gd", vim.lsp.buf.definition, "Go to definition")
                 map("<leader>ca", vim.lsp.buf.code_action, "Code actions")
+                map("<M-CR>", vim.lsp.buf.code_action, "Code actions")
                 map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+                map("<F18>", vim.lsp.buf.rename, "Rename symbol")
                 map("K", vim.lsp.buf.hover, "Hover documentation")
+                map("<C-Q>", vim.lsp.buf.hover, "Hover documentation")
                 map("<leader>gr", function()
+                    require("telescope.builtin").lsp_references()
+                end, "Find references")
+                map("<F55>", function() -- Alt+F7
                     require("telescope.builtin").lsp_references()
                 end, "Find references")
                 map("<leader>ds", function()

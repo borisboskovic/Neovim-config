@@ -90,7 +90,7 @@ return {
         })
 
         require("mason-tool-installer").setup({
-            ensure_installed = { "stylua", "prettier", "prettierd", "csharpier" },
+            ensure_installed = { "stylua", "prettier", "prettierd", "csharpier", "codelldb" },
         })
     end,
 }

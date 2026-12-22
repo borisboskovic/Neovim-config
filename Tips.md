@@ -39,6 +39,29 @@ These Normal-mode keys are available once a language server attaches to the buff
 | `Space ca` | `Alt-Enter` | Show available code actions |
 | `Space rn` | `Shift-F6` | Rename the symbol |
 
+## Rust debugging
+
+Save your changes before starting. In a Rust file, set a breakpoint with `Space db` and press `Shift-F9` to start. Cargo builds the package containing the file. If it produces several executables, choose one to debug. When execution pauses, press `F9` to resume.
+
+| Shortcut | Alternative | Action |
+| --- | --- | --- |
+| `Space db` | `Ctrl-F8` | Toggle a breakpoint on the current line |
+| `Space dl` | `Ctrl-Shift-F8` | List breakpoints across files in Trouble |
+| `Space dB` | — | Clear all breakpoints across files (uppercase `B`) |
+| `Shift-F9` | `Space dc` | Start debugging a binary when no session is active |
+| `F9` | `Space dc` | Resume a paused session |
+| `Space dt` | — | Build and debug a Cargo test executable |
+| `F8` | — | Step over |
+| `F7` | — | Step into |
+| `Shift-F8` | `F20` | Step out |
+| `Space dh` | — | Inspect the value under the cursor while paused |
+| `Space dr` | — | Toggle the debug console (REPL) |
+| `Space dx` | — | Stop debugging |
+
+In Trouble, use `j` and `k` to select a breakpoint. Press `Enter` to jump, `o` to jump and close the panel, or `q` to close it. The list also becomes the current quickfix list, so `]q` and `[q` move between breakpoints.
+
+These bindings work in Rust buffers. Cargo must be on `PATH`. Mason installs CodeLLDB automatically. If it’s missing, run `:MasonInstall codelldb`.
+
 ## Git
 
 These keys work in buffers where Gitsigns is active.
@@ -94,5 +117,6 @@ Both Tab keys keep their usual behavior when no completion or snippet action app
 
 ## Terminal and setup tips
 
-- The config maps `Shift-F2` to `<F14>`, `Shift-F6` to `<F18>`, `Ctrl-F12` to `<F36>` and `Alt-F7` to `<F55>`. Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and press a shortcut to check what your terminal sends.
+- The config maps `Shift-F2` to `<F14>`, `Shift-F6` to `<F18>`, `Ctrl-F12` to `<F36>` and `Alt-F7` to `<F55>`. It also accepts `<F21>` for `Shift-F9`, `<F32>` for `Ctrl-F8` and `<F44>` for `Ctrl-Shift-F8`.
+- Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and press a shortcut to check what your terminal sends.
 - Install `rg` for live grep and project TODOs. Tree-sitter parser builds need `tree-sitter`, a C compiler, `curl` and `tar`.

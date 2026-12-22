@@ -5,7 +5,6 @@ return {
     keys = {
         { "<leader>pv", "<cmd>NvimTreeFindFileToggle<cr>", desc = "Toggle file tree at current file" },
         { "<M-1>", "<cmd>NvimTreeFindFileToggle<cr>", desc = "Toggle file tree at current file" },
-        { "<Esc>", "<C-w>p", desc = "Previous window" },
     },
     init = function()
         vim.g.loaded_netrw = 1
@@ -14,6 +13,7 @@ return {
     opts = {
         on_attach = function(buf)
             require("nvim-tree.api").map.on_attach.default(buf)
+            vim.keymap.set("n", "<Esc>", "<C-w>p", { buffer = buf, desc = "Previous window", silent = true })
             vim.keymap.del("n", "<C-e>", { buffer = buf })
         end,
         disable_netrw = true,

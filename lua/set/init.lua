@@ -5,7 +5,7 @@ if vim.fn.has("wsl") == 1 then
     vim.g.clipboard = "win32yank"
 end
 
-vim.opt.mouse = ""
+-- vim.opt.mouse = ""
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.foldlevelstart = 99

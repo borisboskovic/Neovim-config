@@ -10,6 +10,7 @@ return {
         { "<C-S-N>", "<cmd>Telescope find_files<cr>", desc = "Find project files" },
         { "<leader>ps", "<cmd>Telescope live_grep<cr>", desc = "Search project text" },
         { "<C-S-F>", "<cmd>Telescope live_grep<cr>", desc = "Find project files" },
+        { "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Display Git status" },
     },
     opts = {
         defaults = { initial_mode = "normal" },

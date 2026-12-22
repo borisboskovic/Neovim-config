@@ -96,5 +96,3 @@ Both Tab keys keep their usual behavior when no completion or snippet action app
 
 - The config maps `Shift-F2` to `<F14>`, `Shift-F6` to `<F18>`, `Ctrl-F12` to `<F36>` and `Alt-F7` to `<F55>`. Run `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))` and press a shortcut to check what your terminal sends.
 - Install `rg` for live grep and project TODOs. Tree-sitter parser builds need `tree-sitter`, a C compiler, `curl` and `tar`.
-- Use `"+y` to copy to the system clipboard and `"+p` to paste from it.
-- See [Performance checks](PERFORMANCE.md) for startup and editing measurements.

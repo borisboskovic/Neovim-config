@@ -20,4 +20,10 @@ vim.opt.wrap = false
 vim.opt.undodir = vim.fs.joinpath(vim.fn.expand("~"), ".nvim", "undodir")
 vim.opt.undofile = true
 
+-- Some terminals send Ctrl+/ as Ctrl+_.
+for _, key in ipairs({ "<C-/>", "<C-_>" }) do
+    vim.keymap.set("n", key, "gcc", { remap = true, desc = "Toggle line comment" })
+    vim.keymap.set("x", key, "gc", { remap = true, desc = "Toggle comments on selected lines" })
+end
+
 require("set.diagnostic")

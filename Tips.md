@@ -14,6 +14,8 @@
 | `Space ?` | `Ctrl-e` | Find recent files under the current working directory (`:pwd`) |
 | `Space tq` | — | Toggle and focus the project TODO list in Trouble |
 | `Space ff` | `Ctrl-Alt-L` | Format the current buffer, falling back to the language server |
+| `Ctrl+/` | `gcc` | Toggle a comment on the current line in Normal mode |
+| `Ctrl+/` | `gc` | Toggle comments on every line touched by a Visual selection |
 | `Space u` | — | Toggle the undo tree and focus it when it opens |
 | `Ctrl-F12` | — | Toggle and focus the document symbols panel in Trouble |
 
@@ -72,6 +74,23 @@ These keys work in buffers where Gitsigns is active.
 | `[h` | Jump to the previous hunk |
 | `Space df` | Preview the current hunk |
 | `Space hs` | Stage or unstage the current hunk |
+
+## Expand and shrink selection
+
+Use Neovim’s built-in selection keys. From Normal mode, type `van` (`v` to enter Visual mode, then `an` to expand). If you already have a selection, start with `an`.
+
+| Shortcut | Mode | Action |
+| --- | --- | --- |
+| `van` | Normal | Start a syntax-aware selection at the cursor |
+| `an` | Visual | Expand to the enclosing syntax node |
+| `in` | Visual | Shrink to the previously selected child, or the first child |
+| `]n` / `[n` | Visual | Move the selection to the next / previous node |
+| `]N` / `[N` | Visual | Extend the selection to include the next / previous node |
+| `Esc` | Visual | Leave Visual mode |
+
+With the cursor inside `value` in `inner(value + 1)`, type `van` to select `value`. Repeat `an` to select `value + 1`, then `(value + 1)`, then `inner(value + 1)`. Use `in` to step back or `2in` to shrink two levels.
+
+These keys use Tree-sitter. Without a parser, `an` and `in` fall back to a language server that supports selection ranges.
 
 ## Tree-sitter motions and text objects
 

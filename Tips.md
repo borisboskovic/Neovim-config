@@ -110,11 +110,13 @@ Use `cif` to change a function body or `yaf` to copy the whole function. Inside 
 
 ## Completion and snippets
 
-Completion is manual. All five keys work in Insert mode. `Tab` and `Shift-Tab` also work in Select mode.
+Suggestions appear automatically after two characters. Words from the current buffer appear after four. A language server can also trigger suggestions immediately after a character such as `.`.
+
+Nothing is preselected. Use `Tab` to select a suggestion, `Ctrl-y` to confirm or `Ctrl-e` to dismiss. `Enter` inserts a newline. The keys below work in Insert mode. `Tab` and `Shift-Tab` also work in Select mode.
 
 | Keys | Action |
 | --- | --- |
-| `Ctrl-Space` | Request suggestions |
+| `Ctrl-Space` | Request suggestions immediately, even before the automatic threshold |
 | `Ctrl-d` | Scroll completion documentation up four lines |
 | `Ctrl-f` | Scroll completion documentation down four lines |
 | `Tab` | Select the next suggestion, otherwise expand a snippet or jump to its next field |

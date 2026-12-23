@@ -29,7 +29,11 @@ return {
 
         cmp.setup({
             preselect = cmp.PreselectMode.None,
-            completion = { autocomplete = false, completeopt = "menu,menuone,noselect" },
+            completion = {
+                autocomplete = { cmp.TriggerEvent.TextChanged },
+                completeopt = "menu,menuone,noselect",
+                keyword_length = 2,
+            },
             snippet = {
                 expand = function(args)
                     luasnip.lsp_expand(args.body)
@@ -62,7 +66,7 @@ return {
             sources = {
                 { name = "nvim_lsp" },
                 { name = "luasnip" },
-                { name = "buffer" },
+                { name = "buffer", keyword_length = 4 },
                 { name = "nvim_lua" },
                 { name = "async_path" },
             },

@@ -21,6 +21,15 @@
 
 Telescope starts in Insert mode for file and text searches. Other pickers start in Normal mode. Press `i` to type a filter.
 
+## Spelling
+
+| Keys | Action |
+| --- | --- |
+| `Zl` | Pick a correction for the word under the cursor |
+| `ZL` | Pick a correction for all matching occurrences in the current buffer |
+
+In Telescope, use `j` and `k` to move, `i` to filter, and `Enter` to apply the correction. Press `Esc` in Normal mode to cancel.
+
 ## Diagnostics
 
 | Keys | Action |
